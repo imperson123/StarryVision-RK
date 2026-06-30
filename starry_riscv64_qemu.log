@@ -1,0 +1,310 @@
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/arceos/tools/raspi4/chainloader/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/axvisor/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.47s
+     Running `target/debug/tg-xtask starry qemu --target riscv64gc-unknown-none-elf`
+[2026-05-22T11:23:03Z INFO  axbuild::context] Workspace root: /home/abc/projects/aios/tgoskits
+generated missing Starry qemu build config /home/abc/projects/aios/tgoskits/target/axbuild/config/starryos/build-riscv64gc-unknown-none-elf.toml from board qemu-riscv64
+Using build config: /home/abc/projects/aios/tgoskits/target/axbuild/config/starryos/build-riscv64gc-unknown-none-elf.toml
+[2026-05-22T11:23:03Z INFO  axbuild::arceos::build] Found build config at /home/abc/projects/aios/tgoskits/target/axbuild/config/starryos/build-riscv64gc-unknown-none-elf.toml
+cargo axplat --version
+cargo-axplat 0.4.10
+ax-config-gen --version
+ax-config-gen 0.4.8
+ax-config-gen /home/abc/projects/aios/tgoskits/os/arceos/configs/defconfig.toml /home/abc/projects/aios/tgoskits/components/axplat_crates/platforms/axplat-riscv64-qemu-virt/axconfig.toml -w 'arch="riscv64"' -w 'platform="riscv64-qemu-virt"' -o /home/abc/projects/aios/tgoskits/target/axbuild/axconfig/starryos/riscv64gc-unknown-none-elf/.axconfig.toml
+[2026-05-22T11:23:04Z INFO  ostool::run::qemu] Using QEMU config file: /home/abc/projects/aios/tgoskits/os/StarryOS/configs/qemu/qemu-riscv64.toml
+AX_ARCH=riscv64
+AX_TARGET=riscv64gc-unknown-none-elf
+AX_PLATFORM=riscv64-qemu-virt
+AX_CONFIG_PATH=/home/abc/projects/aios/tgoskits/target/axbuild/axconfig/starryos/riscv64gc-unknown-none-elf/.axconfig.toml
+AX_LOG=warn
+cargo build -p starryos --target riscv64gc-unknown-none-elf -Z unstable-options --target-dir /home/abc/projects/aios/tgoskits/target --features ax-feat/defplat,qemu --config target.riscv64gc-unknown-none-elf.rustflags=["-Clink-arg=-Tlinker.x","-Clink-arg=-no-pie","-Clink-arg=-znostart-stop-gc"] --bin starryos --release --message-format json-render-diagnostics
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/arceos/tools/raspi4/chainloader/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/axvisor/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+   Compiling log v0.4.29
+   Compiling bitflags v2.11.1
+   Compiling scopeguard v1.2.0
+   Compiling cfg-if v1.0.4
+   Compiling ax-errno v0.4.8 (/home/abc/projects/aios/tgoskits/components/axerrno)
+   Compiling thiserror v2.0.18
+   Compiling ax-memory-addr v0.6.8 (/home/abc/projects/aios/tgoskits/components/axmm_crates/memory_addr)
+   Compiling pin-project-lite v0.2.17
+   Compiling bit_field v0.10.3
+   Compiling byteorder v1.5.0
+   Compiling futures-core v0.3.32
+   Compiling heapless v0.9.3
+   Compiling strum v0.27.2
+   Compiling futures-sink v0.3.32
+   Compiling stable_deref_trait v1.2.1
+   Compiling riscv-macros v0.4.0
+   Compiling slab v0.4.12
+   Compiling ax-kernel-guard v0.3.9 (/home/abc/projects/aios/tgoskits/components/kernel_guard)
+   Compiling futures-task v0.3.32
+   Compiling lock_api v0.4.14
+   Compiling critical-section v1.2.0
+   Compiling embedded-hal v1.0.0
+   Compiling ax-kspin v0.3.7 (/home/abc/projects/aios/tgoskits/components/kspin)
+   Compiling riscv-types v0.1.0
+   Compiling axpanic v0.1.0 (/home/abc/projects/aios/tgoskits/components/axpanic)
+   Compiling futures-channel v0.3.32
+   Compiling ax-percpu v0.4.10 (/home/abc/projects/aios/tgoskits/components/percpu/percpu)
+   Compiling rdif-def v0.2.2
+   Compiling ax-page-table-entry v0.8.8 (/home/abc/projects/aios/tgoskits/components/page_table_multiarch/page_table_entry)
+   Compiling hash32 v0.3.1
+   Compiling futures-util v0.3.32
+   Compiling as-any v0.3.2
+   Compiling futures-io v0.3.32
+   Compiling ax-config v0.5.9 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axconfig)
+   Compiling const-default v1.0.0
+   Compiling bitmaps v3.2.1
+   Compiling buddy_system_allocator v0.12.0
+   Compiling tock-registers v0.10.1
+   Compiling bytemuck v1.25.0
+   Compiling rdif-base v0.8.0
+   Compiling rlsf v0.2.2
+   Compiling bitmap-allocator v0.4.4 (/home/abc/projects/aios/tgoskits/components/bitmap-allocator)
+   Compiling ax-plat-riscv64-qemu-virt v0.5.6 (/home/abc/projects/aios/tgoskits/components/axplat_crates/platforms/axplat-riscv64-qemu-virt)
+   Compiling ax_slab_allocator v0.4.0
+   Compiling ax-handler-table v0.3.6 (/home/abc/projects/aios/tgoskits/components/handler_table)
+   Compiling arrayvec v0.7.6
+   Compiling const-str v1.1.0
+   Compiling ax-lazyinit v0.4.7 (/home/abc/projects/aios/tgoskits/components/ax-lazyinit)
+   Compiling spin v0.10.0
+   Compiling sbi-spec v0.0.7
+   Compiling spin v0.9.8
+   Compiling ax-riscv-plic v0.4.4 (/home/abc/projects/aios/tgoskits/components/riscv_plic)
+   Compiling zerocopy v0.8.48
+   Compiling ax-hal v0.5.12 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axhal)
+   Compiling riscv_goldfish v0.1.1
+   Compiling ax-driver-base v0.3.12 (/home/abc/projects/aios/tgoskits/components/axdriver_crates/axdriver_base)
+   Compiling sbi-rt v0.0.3
+   Compiling crc-catalog v2.5.0
+   Compiling fdt-parser v0.4.19
+   Compiling ax-allocator v0.4.4 (/home/abc/projects/aios/tgoskits/components/axallocator)
+   Compiling typeid v1.0.3
+   Compiling uguid v2.2.1
+   Compiling axbacktrace v0.3.8 (/home/abc/projects/aios/tgoskits/components/axbacktrace)
+   Compiling crc v3.4.0
+   Compiling ucs2 v0.3.3
+   Compiling linux-raw-sys v0.12.1
+   Compiling ax-alloc v0.6.0 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axalloc)
+   Compiling extern-trait v0.4.3
+   Compiling crossbeam-utils v0.8.21
+   Compiling ax-driver-net v0.3.11 (/home/abc/projects/aios/tgoskits/components/axdriver_crates/axdriver_net)
+   Compiling ax-driver-input v0.3.12 (/home/abc/projects/aios/tgoskits/components/axdriver_crates/axdriver_input)
+   Compiling ax-driver-display v0.3.12 (/home/abc/projects/aios/tgoskits/components/axdriver_crates/axdriver_display)
+   Compiling smallvec v1.15.1
+   Compiling ax-plat v0.5.7 (/home/abc/projects/aios/tgoskits/components/axplat_crates/axplat)
+   Compiling gpt_disk_types v0.16.1
+   Compiling ax-linked-list-r4l v0.5.4 (/home/abc/projects/aios/tgoskits/components/linked_list_r4l)
+   Compiling ax-driver v0.5.12 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axdriver)
+   Compiling ax-cpumask v0.3.4 (/home/abc/projects/aios/tgoskits/components/cpumask)
+   Compiling ax-sched v0.5.5 (/home/abc/projects/aios/tgoskits/components/axsched)
+   Compiling ax-driver-vsock v0.3.12 (/home/abc/projects/aios/tgoskits/components/axdriver_crates/axdriver_vsock)
+   Compiling ax-timer-list v0.3.4 (/home/abc/projects/aios/tgoskits/components/timer_list)
+   Compiling allocator-api2 v0.2.21
+   Compiling foldhash v0.2.0
+   Compiling equivalent v1.0.2
+   Compiling riscv v0.16.0
+   Compiling memchr v2.8.0
+   Compiling num-traits v0.2.19
+   Compiling memoffset v0.9.1
+   Compiling lazy_static v1.5.0
+   Compiling smoltcp v0.13.1
+   Compiling scope-local v0.3.6 (/home/abc/projects/aios/tgoskits/components/scope-local)
+   Compiling ax-fs-vfs v0.3.8 (/home/abc/projects/aios/tgoskits/components/axfs_crates/axfs_vfs)
+   Compiling managed v0.8.0
+   Compiling bitflags v1.3.2
+   Compiling rsext4 v0.3.7 (/home/abc/projects/aios/tgoskits/components/rsext4)
+   Compiling gpt_disk_io v0.16.2
+   Compiling intrusive-collections v0.9.7
+   Compiling concurrent-queue v2.5.0
+   Compiling ringbuf v0.4.8
+   Compiling ax-fs-ramfs v0.3.9 (/home/abc/projects/aios/tgoskits/components/axfs_crates/axfs_ramfs)
+   Compiling ax-driver-block v0.3.11 (/home/abc/projects/aios/tgoskits/components/axdriver_crates/axdriver_block)
+   Compiling hashbrown v0.16.1
+   Compiling ax-fs-devfs v0.3.8 (/home/abc/projects/aios/tgoskits/components/axfs_crates/axfs_devfs)
+   Compiling ax-io v0.5.4 (/home/abc/projects/aios/tgoskits/components/axio)
+   Compiling event-listener v5.4.1
+   Compiling ax-memory-set v0.6.7 (/home/abc/projects/aios/tgoskits/components/axmm_crates/memory_set)
+   Compiling ax-cap-access v0.3.4 (/home/abc/projects/aios/tgoskits/components/cap_access)
+   Compiling axfatfs v0.1.0-pre.0
+   Compiling ax-ctor-bare v0.4.8 (/home/abc/projects/aios/tgoskits/components/ctor_bare/ctor_bare)
+   Compiling axklib v0.5.6 (/home/abc/projects/aios/tgoskits/components/axklib)
+   Compiling ax-log v0.5.11 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axlog)
+   Compiling event-listener-strategy v0.5.4
+   Compiling zero v0.1.3
+   Compiling starry-signal v0.6.0 (/home/abc/projects/aios/tgoskits/components/starry-signal)
+   Compiling function_name v0.3.0
+   Compiling syscalls v0.8.1
+   Compiling derive_more v2.1.1
+   Compiling starry-vm v0.5.6 (/home/abc/projects/aios/tgoskits/components/starry-vm)
+   Compiling async-channel v2.5.0
+   Compiling xmas-elf v0.9.1
+   Compiling weak-map v0.1.2
+   Compiling aliasable v0.1.3
+   Compiling static-keys v0.8.2
+   Compiling static_assertions v1.1.0
+   Compiling ax-cpu v0.6.0 (/home/abc/projects/aios/tgoskits/components/axcpu)
+   Compiling ax-page-table-multiarch v0.8.8 (/home/abc/projects/aios/tgoskits/components/page_table_multiarch/page_table_multiarch)
+   Compiling chrono v0.4.44
+   Compiling rand_core v0.10.1
+   Compiling tock-registers v0.8.1
+   Compiling ddebug v0.5.5
+   Compiling starry-process v0.4.5 (/home/abc/projects/aios/tgoskits/components/starry-process)
+   Compiling ouroboros v0.18.5
+   Compiling rand v0.10.1
+   Compiling dw_apb_uart v0.1.0 (/home/abc/projects/aios/tgoskits/components/dw_apb_uart)
+   Compiling num_enum v0.7.6
+   Compiling strum v0.28.0
+   Compiling lru v0.16.4
+   Compiling flatten_objects v0.2.4
+   Compiling uluru v3.1.0
+   Compiling downcast-rs v2.0.2
+   Compiling axpoll v0.3.8 (/home/abc/projects/aios/tgoskits/components/axpoll)
+   Compiling starryos v0.5.9 (/home/abc/projects/aios/tgoskits/os/StarryOS/starryos)
+   Compiling axfs-ng-vfs v0.3.8 (/home/abc/projects/aios/tgoskits/components/axfs-ng-vfs)
+   Compiling futures v0.3.32
+   Compiling rdif-serial v0.7.0
+   Compiling some-serial v0.4.0
+   Compiling ax-task v0.5.12 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axtask)
+   Compiling ax-mm v0.5.12 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axmm)
+   Compiling ax-ipi v0.5.11 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axipi)
+   Compiling ax-sync v0.5.12 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axsync)
+   Compiling safe-mmio v0.3.0
+   Compiling kernel-elf-parser v0.3.4
+   Compiling virtio-drivers v0.13.0
+   Compiling ax-driver-virtio v0.3.11 (/home/abc/projects/aios/tgoskits/components/axdriver_crates/axdriver_virtio)
+   Compiling ax-driver-pci v0.3.12 (/home/abc/projects/aios/tgoskits/components/axdriver_crates/axdriver_pci)
+   Compiling ax-fs-ng v0.5.12 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axfs-ng)
+   Compiling ax-fs v0.5.11 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axfs)
+   Compiling ax-net v0.5.11 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axnet)
+   Compiling ax-input v0.5.11 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axinput)
+   Compiling ax-display v0.5.11 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axdisplay)
+   Compiling ax-net-ng v0.5.12 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axnet-ng)
+   Compiling ax-runtime v0.5.12 (/home/abc/projects/aios/tgoskits/os/arceos/modules/axruntime)
+   Compiling ax-feat v0.5.12 (/home/abc/projects/aios/tgoskits/os/arceos/api/axfeat)
+   Compiling starry-kernel v0.5.9 (/home/abc/projects/aios/tgoskits/os/StarryOS/kernel)
+    Finished `release` profile [optimized] target(s) in 50.14s
+Converting ELF to BIN format...
+  elf: /home/abc/projects/aios/tgoskits/target/riscv64gc-unknown-none-elf/release/starryos
+  bin: /home/abc/projects/aios/tgoskits/target/riscv64gc-unknown-none-elf/release/starryos.bin
+rust-objcopy --strip-all -O binary /home/abc/projects/aios/tgoskits/target/riscv64gc-unknown-none-elf/release/starryos /home/abc/projects/aios/tgoskits/target/riscv64gc-unknown-none-elf/release/starryos.bin
+qemu-system-riscv64 -m 512M -nographic -cpu rv64 -device virtio-blk-pci,drive=disk0 -drive id=disk0,if=none,format=raw,file=/home/abc/projects/aios/tgoskits/target/rootfs/rootfs-riscv64-alpine.img -device virtio-net-pci,netdev=net0 -netdev user,id=net0 -machine virt -kernel /home/abc/projects/aios/tgoskits/target/riscv64gc-unknown-none-elf/release/starryos.bin
+
+OpenSBI v0.9
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name             : riscv-virtio,qemu
+Platform Features         : timer,mfdeleg
+Platform HART Count       : 1
+Firmware Base             : 0x80000000
+Firmware Size             : 100 KB
+Runtime SBI Version       : 0.2
+
+Domain0 Name              : root
+Domain0 Boot HART         : 0
+Domain0 HARTs             : 0*
+Domain0 Region00          : 0x0000000080000000-0x000000008001ffff ()
+Domain0 Region01          : 0x0000000000000000-0xffffffffffffffff (R,W,X)
+Domain0 Next Address      : 0x0000000080200000
+Domain0 Next Arg1         : 0x000000009f000000
+Domain0 Next Mode         : S-mode
+Domain0 SysReset          : yes
+
+Boot HART ID              : 0
+Boot HART Domain          : root
+Boot HART ISA             : rv64imafdcsu
+Boot HART Features        : scounteren,mcounteren,time
+Boot HART PMP Count       : 16
+Boot HART PMP Granularity : 4
+Boot HART PMP Address Bits: 54
+Boot HART MHPM Count      : 0
+Boot HART MHPM Count      : 0
+Boot HART MIDELEG         : 0x0000000000000222
+Boot HART MEDELEG         : 0x000000000000b109
+
+       d8888                            .d88888b.   .d8888b.
+      d88888                           d88P" "Y88b d88P  Y88b
+     d88P888                           888     888 Y88b.
+    d88P 888 888d888  .d8888b  .d88b.  888     888  "Y888b.
+   d88P  888 888P"   d88P"    d8P  Y8b 888     888     "Y88b.
+  d88P   888 888     888      88888888 888     888       "888
+ d8888888888 888     Y88b.    Y8b.     Y88b. .d88P Y88b  d88P
+d88P     888 888      "Y8888P  "Y8888   "Y88888P"   "Y8888P"
+
+arch = riscv64
+platform = riscv64-qemu-virt
+target = riscv64gc-unknown-none-elf
+build_mode = 
+log_level = warn
+backtrace = false
+smp = 1
+
+Boot at 2026-05-22 11:24:09.004778300 UTC
+
+[37m[  0.187380 0 ax_net_ng:170] [33m  No vsock device found![m
+[m[37m[  0.188366 0 ax_display:26] [33m  No display device found![m
+[mpanicked at 
+=== FAIL PATTERN MATCHED: (?i)\bpanic(?:ked)?\b
+components/axcpu/src/riscv/trap.rs:63:17:
+Unhandled trap Exception(LoadFault) @ 0xffffffc0802d930c, stval=0xffffffc0feb4007c:
+TrapFrame {
+    regs: GeneralRegisters {
+        zero: 0xffffffc0803d3550,
+        ra: 0xffffffc0802d92da,
+        sp: 0xffffffc080470800,
+        gp: 0xffffffc080439000,
+        tp: 0x80018000,
+        t0: 0x1f,
+        t1: 0xffffffc08029cf3c,
+        t2: 0xffffffc0803ccf88,
+        s0: 0x1c200,
+        s1: 0xffffffc08049f050,
+        a0: 0xffffffc0803ccfb8,
+        a1: 0x1d70,
+        a2: 0xffffffc0803cd2f6,
+        a3: 0xffffffc0804705e0,
+        a4: 0xffffffc0feb40000,
+        a5: 0xffffffc0feb41000,
+        a6: 0xffffffc080472570,
+        a7: 0xffffffc0804705d8,
+        s2: 0x2,
+        s3: 0x1c200,
+        s4: 0xffffffc08049f050,
+        s5: 0xffffffc080471bf0,
+        s6: 0xffffffc0808efd00,
+        s7: 0xffffffc0feb40000,
+        s8: 0xffffffc080471210,
+        s9: 0xffffffc0804385c0,
+        s10: 0xffffffc080434e00,
+        s11: 0x563412005452,
+        t3: 0xfffffffffff000,
+        t4: 0x1,
+        t5: 0xff8,
+        t6: 0xffffffc000000000,
+    },
+    sepc: 0xffffffc0802d930c,
+    sstatus: Sstatus {
+        bits: 0x8000000000046120,
+    },
+}
+<backtrace disabled>
+
+<backtrace disabled>
+
+Error: Fail pattern matched '(?i)\bpanic(?:ked)?\b': ...09.004778300 UTC [ 0.187380 0 ax_net_ng:170] No vsock device found! [ 0.188366 0 ax_display:26] No display device found! panic

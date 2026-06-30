@@ -1,0 +1,56 @@
+diff --git a/os/StarryOS/kernel/src/pseudofs/dev/mod.rs b/os/StarryOS/kernel/src/pseudofs/dev/mod.rs
+index 40b52c1..7534a9f 100644
+--- a/os/StarryOS/kernel/src/pseudofs/dev/mod.rs
++++ b/os/StarryOS/kernel/src/pseudofs/dev/mod.rs
+@@ -286,27 +286,30 @@ fn builder(fs: Arc<SimpleFs>) -> DirMaker {
+     //     GPIO3_B5 → UART3_RX  40-pin header Pin 33  → 接对端 TX
+     //
+     // !! UART2 (0xFEB50000) 已被板载 Type-C debug 口占用，不可使用 !!
+-    let tty_s1 = Arc::new(tty_serial::new_tty_s1(115200));
+-    root.add(
+-        "ttyS1",
+-        Device::new(
+-            fs.clone(),
+-            NodeType::CharacterDevice,
+-            DeviceId::new(4, 65),
+-            tty_s1,
+-        ),
+-    );
+-
+-    let tty_s3 = Arc::new(tty_serial::new_tty_s3(115200));
+-    root.add(
+-        "ttyS3",
+-        Device::new(
+-            fs.clone(),
+-            NodeType::CharacterDevice,
+-            DeviceId::new(4, 67),
+-            tty_s3,
+-        ),
+-    );
++    // QEMU virt 平台没有 RK3588 UART1/UART3 MMIO 区域。
++    // tty_serial::new_tty_s1/new_tty_s3 会 iomap 0xFEB40000/0xFEB60000 并初始化 DW8250，
++    // 在 QEMU 下会触发 DataAbort/LoadFault。硬件板测时再打开。
++    // let tty_s1 = Arc::new(tty_serial::new_tty_s1(115200));
++    // root.add(
++    //     "ttyS1",
++    //     Device::new(
++    //         fs.clone(),
++    //         NodeType::CharacterDevice,
++    //         DeviceId::new(4, 65),
++    //         tty_s1,
++    //     ),
++    // );
++
++    // let tty_s3 = Arc::new(tty_serial::new_tty_s3(115200));
++    // root.add(
++    //     "ttyS3",
++    //     Device::new(
++    //         fs.clone(),
++    //         NodeType::CharacterDevice,
++    //         DeviceId::new(4, 67),
++    //         tty_s3,
++    //     ),
++    // );
+ 
+     // This is mounted to a tmpfs in `new_procfs`
+     root.add(

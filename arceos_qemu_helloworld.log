@@ -1,0 +1,101 @@
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/arceos/tools/raspi4/chainloader/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/axvisor/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.05s
+     Running `target/debug/tg-xtask arceos qemu --package ax-helloworld --arch aarch64`
+[2026-05-22T11:08:16Z INFO  axbuild::context] Workspace root: /home/abc/projects/aios/tgoskits
+Using build config: /home/abc/projects/aios/tgoskits/target/axbuild/config/ax-helloworld/build-aarch64-unknown-none-softfloat.toml
+[2026-05-22T11:08:16Z INFO  axbuild::arceos::build] Found build config at /home/abc/projects/aios/tgoskits/target/axbuild/config/ax-helloworld/build-aarch64-unknown-none-softfloat.toml
+AX_IP=10.0.2.15
+AX_LOG=warn
+AX_GW=10.0.2.2
+cargo build -p ax-helloworld --target aarch64-unknown-none-softfloat -Z unstable-options --target-dir /home/abc/projects/aios/tgoskits/target --features ax-std,ax-std/plat-dyn --config target.aarch64-unknown-none-softfloat.rustflags=["-Clink-arg=-Taxplat.x"] -Z build-std=core,alloc --config target.aarch64-unknown-none-softfloat.rustflags=["-C", "relocation-model=pic", "-Clink-args=-pie", "-Clink-args=-znostart-stop-gc"] --release --message-format json-render-diagnostics
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/arceos/tools/raspi4/chainloader/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/axvisor/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+warning: function `legacy_irq_for_address` is never used
+  --> platform/axplat-dyn/src/drivers/pci.rs:40:15
+   |
+40 | pub(crate) fn legacy_irq_for_address(address: PciAddress) -> Option<usize> {
+   |               ^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `try_init_epoch_offset` is never used
+  --> platform/axplat-dyn/src/generic_timer.rs:28:15
+   |
+28 | pub(crate) fn try_init_epoch_offset(epoch_time_nanos: u64) -> bool {
+   |               ^^^^^^^^^^^^^^^^^^^^^
+
+warning: `axplat-dyn` (lib) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 0.77s
+warning: the following packages contain code that will be rejected by a future version of Rust: core v0.0.0 (/home/abc/.rustup/toolchains/nightly-2026-04-27-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core), memchr v2.8.0
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+[2026-05-22T11:08:24Z INFO  ostool::run::qemu] Using QEMU config file: /home/abc/projects/aios/tgoskits/os/arceos/examples/helloworld/.qemu-aarch64.toml
+[2026-05-22T11:08:24Z INFO  ostool::run::qemu] Using QEMU config file: /home/abc/projects/aios/tgoskits/os/arceos/examples/helloworld/.qemu-aarch64.toml
+Converting ELF to BIN format...
+  elf: /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/ax-helloworld
+  bin: /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/ax-helloworld.bin
+rust-objcopy --strip-all -O binary /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/ax-helloworld /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/ax-helloworld.bin
+qemu-system-aarch64 -nographic -cpu cortex-a53 -machine virt -kernel /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/ax-helloworld.bin
+VM Load @0x40200000
+VM Load Offset: 0xc0200000
+Memory Map:
+  Free   0x00000040000000 - 0x00000040200000 (2 MiB)
+  KImg   0x00000040200000 - 0x00000040400000 (2 MiB)
+  Free   0x00000040400000 - 0x00000048000000 (124 MiB)
+Initialize RAM allocator: 0x40400000..0x48000000
+Initializing per-CPU data
+Per-CPU data one cpu size: 0x41000 bytes
+Total per-CPU data size for secondary CPUs: 0x41000 bytes (1 CPUs)
+Flushed RAM used range to memory map: 0x40400000..0x40500000, current: 0x40500000
+Flushed RAM used range to memory map: 0x40500000..0x40541000, current: 0x40541000
+Per-CPU data allocated at 0x40500000 - 0x40541000
+Initializing per-CPU RAM for CPU0 - hard id 0x0 @ 0x40500000
+CPU0 - hard id 0x0, stack top @0x40541000, stack top virt @0xffffff0040541000, entry virt @0xffffffff8004c93c
+EL: 1
+Mapping early memory regions...
+Ram                 : [0xffff000040000000, 0xffff000048000000) -> [0x0000000040000000, 0x0000000048000000) (128 MiB)
+KImage              : [0xffffffff80000000, 0xffffffff80200000) -> [0x0000000040200000, 0x0000000040400000) (2 MiB)
+PerCpu              : [0xffffff0040500000, 0xffffff0040541000) -> [0x0000000040500000, 0x0000000040541000) (260 KiB)
+Debug serial        : [0xffff000009000000, 0xffff000009001000) -> [0x0000000009000000, 0x0000000009001000) (4 KiB)
+Boot page table at physical address: 0x40541000
+Setting up table registers...
+MMU Entry point at physical address: 0x40247d3c
+Enabling MMU...
+MMU enabled, jumping to 0xffffffff80047d3c, sp=0xffffff0040541000
+Trap vector at 0xffffffff80002000
+Memory Map:
+  MMIO   0x00000009000000 - 0x00000009001000 (4 KiB)
+  Free   0x00000040000000 - 0x00000040200000 (2 MiB)
+  KImg   0x00000040200000 - 0x00000040400000 (2 MiB)
+  Rsv    0x00000040400000 - 0x00000040500000 (1 MiB)
+  PerCPU 0x00000040500000 - 0x00000040541000 (260 KiB)
+  Rsv    0x00000040541000 - 0x0000004054b000 (40 KiB)
+  Free   0x0000004054b000 - 0x00000048000000 (122.71 MiB)
+Jumping to main entry point at 0xffffffff800123bc with SP 0xffffff0040541000
+
+       d8888                            .d88888b.   .d8888b.
+      d88888                           d88P" "Y88b d88P  Y88b
+     d88P888                           888     888 Y88b.
+    d88P 888 888d888  .d8888b  .d88b.  888     888  "Y888b.
+   d88P  888 888P"   d88P"    d8P  Y8b 888     888     "Y88b.
+  d88P   888 888     888      88888888 888     888       "888
+ d8888888888 888     Y88b.    Y8b.     Y88b. .d88P Y88b  d88P
+d88P     888 888      "Y8888P  "Y8888   "Y88888P"   "Y8888P"
+
+arch = aarch64
+platform = aarch64-generic
+target = 
+build_mode = 
+log_level = warn
+backtrace = false
+smp = 1
+
+Hello, world!

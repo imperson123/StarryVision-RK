@@ -1,0 +1,68 @@
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/arceos/tools/raspi4/chainloader/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/axvisor/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.10s
+     Running `target/debug/tg-xtask starry qemu --arch aarch64`
+[2026-05-22T11:17:30Z INFO  axbuild::context] Workspace root: /home/abc/projects/aios/tgoskits
+Using build config: /home/abc/projects/aios/tgoskits/target/axbuild/config/starryos/build-aarch64-unknown-none-softfloat.toml
+[2026-05-22T11:17:30Z INFO  axbuild::arceos::build] Found build config at /home/abc/projects/aios/tgoskits/target/axbuild/config/starryos/build-aarch64-unknown-none-softfloat.toml
+cargo axplat --version
+cargo-axplat 0.4.10
+ax-config-gen --version
+ax-config-gen 0.4.8
+ax-config-gen /home/abc/projects/aios/tgoskits/os/arceos/configs/defconfig.toml /home/abc/projects/aios/tgoskits/components/axplat_crates/platforms/axplat-aarch64-qemu-virt/axconfig.toml -w 'arch="aarch64"' -w 'platform="aarch64-qemu-virt"' -o /home/abc/projects/aios/tgoskits/target/axbuild/axconfig/starryos/aarch64-unknown-none-softfloat/.axconfig.toml
+[2026-05-22T11:17:31Z INFO  ostool::run::qemu] Using QEMU config file: /home/abc/projects/aios/tgoskits/os/StarryOS/configs/qemu/qemu-aarch64.toml
+AX_PLATFORM=aarch64-qemu-virt
+AX_LOG=warn
+AX_CONFIG_PATH=/home/abc/projects/aios/tgoskits/target/axbuild/axconfig/starryos/aarch64-unknown-none-softfloat/.axconfig.toml
+AX_ARCH=aarch64
+AX_TARGET=aarch64-unknown-none-softfloat
+cargo build -p starryos --target aarch64-unknown-none-softfloat -Z unstable-options --target-dir /home/abc/projects/aios/tgoskits/target --features ax-feat/defplat,qemu --config target.aarch64-unknown-none-softfloat.rustflags=["-Clink-arg=-Tlinker.x","-Clink-arg=-no-pie","-Clink-arg=-znostart-stop-gc"] --bin starryos --release --message-format json-render-diagnostics
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/arceos/tools/raspi4/chainloader/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/axvisor/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+    Finished `release` profile [optimized] target(s) in 0.72s
+warning: the following packages contain code that will be rejected by a future version of Rust: memchr v2.8.0
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 2`
+Converting ELF to BIN format...
+  elf: /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/starryos
+  bin: /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/starryos.bin
+rust-objcopy --strip-all -O binary /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/starryos /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/starryos.bin
+qemu-system-aarch64 -m 512M -nographic -cpu cortex-a53 -device virtio-blk-pci,drive=disk0 -drive id=disk0,if=none,format=raw,file=/home/abc/projects/aios/tgoskits/target/rootfs/rootfs-aarch64-alpine.img -device virtio-net-pci,netdev=net0 -netdev user,id=net0 -machine virt -kernel /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/starryos.bin
+
+       d8888                            .d88888b.   .d8888b.
+      d88888                           d88P" "Y88b d88P  Y88b
+     d88P888                           888     888 Y88b.
+    d88P 888 888d888  .d8888b  .d88b.  888     888  "Y888b.
+   d88P  888 888P"   d88P"    d8P  Y8b 888     888     "Y88b.
+  d88P   888 888     888      88888888 888     888       "888
+ d8888888888 888     Y88b.    Y8b.     Y88b. .d88P Y88b  d88P
+d88P     888 888      "Y8888P  "Y8888   "Y88888P"   "Y8888P"
+
+arch = aarch64
+platform = aarch64-qemu-virt
+target = aarch64-unknown-none-softfloat
+build_mode = 
+log_level = warn
+backtrace = false
+smp = 1
+
+Boot at 2026-05-22 11:17:43.003063184 UTC
+
+[37m[  0.173543 0 ax_net_ng:170] [33m  No vsock device found![m
+[m[37m[  0.174467 0 ax_display:26] [33m  No display device found![m
+[mpanicked at com
+=== FAIL PATTERN MATCHED: (?i)\bpanic(?:ked)?\b
+ponents/axcpu/src/aarch64/trap.rs:191:21:
+Unhandled synchronous exception Some(DataAbortCurrentEL) @ 0xffff0000403b4df8: ESR=0x96000010 (EC 0b100101, FAR: VA:0xffff0000feb4007c ISS 0x10)
+<backtrace disabled>
+
+<backtrace disabled>
+
+Error: Fail pattern matched '(?i)\bpanic(?:ked)?\b': ...43.003063184 UTC [ 0.173543 0 ax_net_ng:170] No vsock device found! [ 0.174467 0 ax_display:26] No display device found! panic

@@ -1,0 +1,21 @@
+# Build outputs
+**/target/
+
+# Python/vision local environments and caches
+**/.venv*/
+**/__pycache__/
+
+# Local backups
+*.bak
+
+# Large vision artifacts
+vision_bench/data/
+vision_bench/exports/
+vision_bench/figures_mendeley/
+vision_bench/figures_report_v2/
+vision_bench/monitor_outputs/
+vision_bench/outputs_mendeley_model_compare/
+vision_bench/outputs_mendeley_test/
+vision_bench/outputs_mendeley_yolov8n_multisize/
+vision_bench/prediction_examples_mendeley/
+vision_bench/*.pt

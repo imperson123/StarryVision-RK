@@ -1,0 +1,1651 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index de8381c..d6ca90d 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -2,19 +2,6 @@
+ # It is not intended for manual editing.
+ version = 4
+ 
+-[[package]]
+-name = "aarch32-cpu"
+-version = "0.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1417bbf608824a44cb2fa2ad74b5ec28c0ae4c83df62a4bd2b532bf04c241ade"
+-dependencies = [
+- "arbitrary-int 2.1.1",
+- "arm-targets",
+- "bitbybit",
+- "num_enum",
+- "thiserror 2.0.18",
+-]
+-
+ [[package]]
+ name = "aarch64-cpu"
+ version = "9.4.0"
+@@ -255,18 +242,6 @@ version = "1.0.102"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
+ 
+-[[package]]
+-name = "arbitrary-int"
+-version = "1.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "825297538d77367557b912770ca3083f778a196054b3ee63b22673c4a3cae0a5"
+-
+-[[package]]
+-name = "arbitrary-int"
+-version = "2.1.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "993a810118f8f37e9c4411c86f1c4c940a09a7ab34b7bf2d88d06f50c553fab7"
+-
+ [[package]]
+ name = "arceos-affinity"
+ version = "0.3.1"
+@@ -293,7 +268,7 @@ dependencies = [
+ name = "arceos-fs-shell"
+ version = "0.3.1"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "ax-fs-ramfs",
+  "ax-fs-vfs",
+  "ax-std",
+@@ -317,7 +292,7 @@ dependencies = [
+ name = "arceos-lockdep"
+ version = "0.3.1"
+ dependencies = [
+- "ax-kspin",
++ "ax-kspin 0.3.7",
+  "ax-std",
+ ]
+ 
+@@ -445,12 +420,6 @@ dependencies = [
+  "tock-registers 0.10.1",
+ ]
+ 
+-[[package]]
+-name = "arm-targets"
+-version = "0.4.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "570304ff56d67c17f521f68d55a63dffbb067d63f675e2b4603283e2d50b9d59"
+-
+ [[package]]
+ name = "arm_pl011"
+ version = "0.1.0"
+@@ -466,7 +435,7 @@ version = "0.5.5"
+ dependencies = [
+  "aarch64-cpu 11.2.0",
+  "ax-errno",
+- "ax-percpu",
++ "ax-percpu 0.4.10",
+  "axaddrspace",
+  "axdevice_base",
+  "axvcpu",
+@@ -483,7 +452,7 @@ dependencies = [
+  "aarch64-cpu 11.2.0",
+  "aarch64_sysreg",
+  "ax-errno",
+- "ax-memory-addr",
++ "ax-memory-addr 0.6.8",
+  "axaddrspace",
+  "axdevice_base",
+  "axvisor_api",
+@@ -583,11 +552,11 @@ version = "0.6.0"
+ dependencies = [
+  "ax-allocator",
+  "ax-errno",
+- "ax-kspin",
+- "ax-memory-addr",
+- "ax-percpu",
+- "ax-plat",
+- "axbacktrace",
++ "ax-kspin 0.3.7",
++ "ax-memory-addr 0.6.8",
++ "ax-percpu 0.4.10",
++ "ax-plat 0.5.7",
++ "axbacktrace 0.3.8",
+  "buddy-slab-allocator",
+  "cfg-if",
+  "log",
+@@ -657,7 +626,7 @@ dependencies = [
+ name = "ax-config"
+ version = "0.5.9"
+ dependencies = [
+- "ax-config-macros",
++ "ax-config-macros 0.4.8",
+  "const-str",
+ ]
+ 
+@@ -669,11 +638,33 @@ dependencies = [
+  "toml_edit 0.22.27",
+ ]
+ 
++[[package]]
++name = "ax-config-gen"
++version = "0.4.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c4620ecdc0a7ca6cc0f04cbdc0bea9828808ee65622bc7624fd5f8243eb0f0f8"
++dependencies = [
++ "clap",
++ "toml_edit 0.22.27",
++]
++
+ [[package]]
+ name = "ax-config-macros"
+ version = "0.4.8"
+ dependencies = [
+- "ax-config-gen",
++ "ax-config-gen 0.4.8",
++ "proc-macro2",
++ "quote",
++ "syn 2.0.117",
++]
++
++[[package]]
++name = "ax-config-macros"
++version = "0.4.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e8e90e653cb0b963391f65a51377fe3d593e7d926b368515b797d6242f0bd733"
++dependencies = [
++ "ax-config-gen 0.4.11",
+  "proc-macro2",
+  "quote",
+  "syn 2.0.117",
+@@ -684,12 +675,34 @@ name = "ax-cpu"
+ version = "0.6.0"
+ dependencies = [
+  "aarch64-cpu 11.2.0",
+- "ax-lazyinit",
+- "ax-memory-addr",
+- "ax-page-table-entry",
+- "ax-page-table-multiarch",
+- "ax-percpu",
+- "axbacktrace",
++ "ax-lazyinit 0.4.7",
++ "ax-memory-addr 0.6.8",
++ "ax-page-table-entry 0.8.8",
++ "ax-page-table-multiarch 0.8.8",
++ "ax-percpu 0.4.10",
++ "axbacktrace 0.3.8",
++ "cfg-if",
++ "log",
++ "loongArch64",
++ "riscv 0.16.0",
++ "tock-registers 0.10.1",
++ "x86",
++ "x86_64",
++]
++
++[[package]]
++name = "ax-cpu"
++version = "0.6.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2ce0324b6d23b85f5d6e1144d84e9f9ed4dabef95b926df9c9474137f9770afa"
++dependencies = [
++ "aarch64-cpu 11.2.0",
++ "ax-lazyinit 0.4.8",
++ "ax-memory-addr 0.6.9",
++ "ax-page-table-entry 0.8.10",
++ "ax-page-table-multiarch 0.8.10",
++ "ax-percpu 0.4.13",
++ "axbacktrace 0.4.4",
+  "cfg-if",
+  "log",
+  "loongArch64",
+@@ -715,6 +728,17 @@ dependencies = [
+  "syn 2.0.117",
+ ]
+ 
++[[package]]
++name = "ax-crate-interface"
++version = "0.5.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bf15768c43061f501f803de42ac83af3abe9c2b04f56360060e591997be1d964"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "syn 2.0.117",
++]
++
+ [[package]]
+ name = "ax-crate-interface-lite"
+ version = "0.3.5"
+@@ -740,7 +764,7 @@ name = "ax-display"
+ version = "0.5.11"
+ dependencies = [
+  "ax-driver",
+- "ax-lazyinit",
++ "ax-lazyinit 0.4.7",
+  "ax-sync",
+  "log",
+ ]
+@@ -753,8 +777,8 @@ dependencies = [
+  "ax-allocator",
+  "ax-config",
+  "ax-hal",
+- "ax-kspin",
+- "ax-memory-addr",
++ "ax-kspin 0.3.7",
++ "ax-memory-addr 0.6.8",
+  "ax-mm",
+  "log",
+ ]
+@@ -765,7 +789,7 @@ version = "0.5.12"
+ dependencies = [
+  "ax-alloc",
+  "ax-config",
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "ax-dma",
+  "ax-driver-base",
+  "ax-driver-block",
+@@ -876,13 +900,13 @@ dependencies = [
+  "ax-hal",
+  "ax-input",
+  "ax-ipi",
+- "ax-kspin",
++ "ax-kspin 0.3.7",
+  "ax-log",
+  "ax-net",
+  "ax-runtime",
+  "ax-sync",
+  "ax-task",
+- "axbacktrace",
++ "axbacktrace 0.3.8",
+ ]
+ 
+ [[package]]
+@@ -897,7 +921,7 @@ dependencies = [
+  "ax-fs-vfs",
+  "ax-hal",
+  "ax-io",
+- "ax-lazyinit",
++ "ax-lazyinit 0.4.7",
+  "axfatfs",
+  "log",
+  "rsext4",
+@@ -922,7 +946,7 @@ dependencies = [
+  "ax-errno",
+  "ax-hal",
+  "ax-io",
+- "ax-kspin",
++ "ax-kspin 0.3.7",
+  "ax-sync",
+  "axfs-ng-vfs",
+  "axpoll",
+@@ -964,12 +988,12 @@ version = "0.5.12"
+ dependencies = [
+  "ax-alloc",
+  "ax-config",
+- "ax-cpu",
+- "ax-kernel-guard",
+- "ax-memory-addr",
+- "ax-page-table-multiarch",
+- "ax-percpu",
+- "ax-plat",
++ "ax-cpu 0.6.0",
++ "ax-kernel-guard 0.3.9",
++ "ax-memory-addr 0.6.8",
++ "ax-page-table-multiarch 0.8.8",
++ "ax-percpu 0.4.10",
++ "ax-plat 0.5.7",
+  "ax-plat-aarch64-qemu-virt",
+  "ax-plat-loongarch64-qemu-virt",
+  "ax-plat-riscv64-qemu-virt",
+@@ -987,6 +1011,12 @@ dependencies = [
+ name = "ax-handler-table"
+ version = "0.3.6"
+ 
++[[package]]
++name = "ax-handler-table"
++version = "0.3.7"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "ddf45a1df48c2f487d041fe7324224c39fbcfeaa5854862263c66ba152f1aa39"
++
+ [[package]]
+ name = "ax-helloworld"
+ version = "0.3.1"
+@@ -1028,7 +1058,7 @@ name = "ax-input"
+ version = "0.5.11"
+ dependencies = [
+  "ax-driver",
+- "ax-lazyinit",
++ "ax-lazyinit 0.4.7",
+  "ax-sync",
+  "log",
+ ]
+@@ -1052,9 +1082,9 @@ version = "0.5.11"
+ dependencies = [
+  "ax-config",
+  "ax-hal",
+- "ax-kspin",
+- "ax-lazyinit",
+- "ax-percpu",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
++ "ax-percpu 0.4.10",
+  "log",
+ ]
+ 
+@@ -1062,7 +1092,17 @@ dependencies = [
+ name = "ax-kernel-guard"
+ version = "0.3.9"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
++ "cfg-if",
++]
++
++[[package]]
++name = "ax-kernel-guard"
++version = "0.3.11"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "fcdd992ed9aa73efc8240b84bb973e3a960c1f62504d3fc21aaabcdbbe6ddd2d"
++dependencies = [
++ "ax-crate-interface 0.5.7 (registry+https://github.com/rust-lang/crates.io-index)",
+  "cfg-if",
+ ]
+ 
+@@ -1070,15 +1110,31 @@ dependencies = [
+ name = "ax-kspin"
+ version = "0.3.7"
+ dependencies = [
+- "ax-kernel-guard",
++ "ax-kernel-guard 0.3.9",
+  "ax-lockdep",
+  "cfg-if",
+ ]
+ 
++[[package]]
++name = "ax-kspin"
++version = "0.3.12"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "cc14e1d6de1bf703bbcc8319cc868b63d0ce268bef398fda773650bff0d00a20"
++dependencies = [
++ "ax-kernel-guard 0.3.11",
++ "cfg-if",
++]
++
+ [[package]]
+ name = "ax-lazyinit"
+ version = "0.4.7"
+ 
++[[package]]
++name = "ax-lazyinit"
++version = "0.4.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8c6c414ca675773b2fe08e06c03405bba375d7f35df28f226ebc41161a9d3606"
++
+ [[package]]
+ name = "ax-libc"
+ version = "0.5.11"
+@@ -1098,7 +1154,7 @@ version = "0.5.4"
+ name = "ax-lockdep"
+ version = "0.1.0"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "sbi-rt",
+ ]
+ 
+@@ -1106,10 +1162,10 @@ dependencies = [
+ name = "ax-log"
+ version = "0.5.11"
+ dependencies = [
+- "ax-crate-interface",
+- "ax-kspin",
++ "ax-crate-interface 0.5.7",
++ "ax-kspin 0.3.7",
+  "ax-log",
+- "axpanic",
++ "axpanic 0.1.0",
+  "cfg-if",
+  "chrono",
+  "log",
+@@ -1119,12 +1175,18 @@ dependencies = [
+ name = "ax-memory-addr"
+ version = "0.6.8"
+ 
++[[package]]
++name = "ax-memory-addr"
++version = "0.6.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "e861996f613f44e52b2a04a1123bf72c8de2a1766a9fd7132967bf649d5e068f"
++
+ [[package]]
+ name = "ax-memory-set"
+ version = "0.6.7"
+ dependencies = [
+  "ax-errno",
+- "ax-memory-addr",
++ "ax-memory-addr 0.6.8",
+ ]
+ 
+ [[package]]
+@@ -1134,11 +1196,11 @@ dependencies = [
+  "ax-alloc",
+  "ax-errno",
+  "ax-hal",
+- "ax-kspin",
+- "ax-lazyinit",
+- "ax-memory-addr",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
++ "ax-memory-addr 0.6.8",
+  "ax-memory-set",
+- "ax-page-table-multiarch",
++ "ax-page-table-multiarch 0.8.8",
+  "log",
+ ]
+ 
+@@ -1150,7 +1212,7 @@ dependencies = [
+  "ax-errno",
+  "ax-hal",
+  "ax-io",
+- "ax-lazyinit",
++ "ax-lazyinit 0.4.7",
+  "ax-sync",
+  "ax-task",
+  "cfg-if",
+@@ -1192,7 +1254,19 @@ name = "ax-page-table-entry"
+ version = "0.8.8"
+ dependencies = [
+  "aarch64-cpu 11.2.0",
+- "ax-memory-addr",
++ "ax-memory-addr 0.6.8",
++ "bitflags 2.11.1",
++ "x86_64",
++]
++
++[[package]]
++name = "ax-page-table-entry"
++version = "0.8.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "c3dae5484d9a8406bd8a8219a718774e9c8b3bff917e4a52049a3c28a79076f7"
++dependencies = [
++ "aarch64-cpu 11.2.0",
++ "ax-memory-addr 0.6.9",
+  "bitflags 2.11.1",
+  "x86_64",
+ ]
+@@ -1203,8 +1277,8 @@ version = "0.8.8"
+ dependencies = [
+  "arrayvec",
+  "ax-errno",
+- "ax-memory-addr",
+- "ax-page-table-entry",
++ "ax-memory-addr 0.6.8",
++ "ax-page-table-entry 0.8.8",
+  "bitmaps",
+  "log",
+  "rand 0.10.1",
+@@ -1212,20 +1286,57 @@ dependencies = [
+  "x86",
+ ]
+ 
++[[package]]
++name = "ax-page-table-multiarch"
++version = "0.8.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "8c4f2f8ecc07be60ddf80c5ec47d3551bbc0407841325255cce7dd944b2030f4"
++dependencies = [
++ "arrayvec",
++ "ax-memory-addr 0.6.9",
++ "ax-page-table-entry 0.8.10",
++ "log",
++ "riscv 0.16.0",
++ "x86",
++]
++
+ [[package]]
+ name = "ax-percpu"
+ version = "0.4.10"
+ dependencies = [
+- "ax-kernel-guard",
+- "ax-percpu-macros",
++ "ax-kernel-guard 0.3.9",
++ "ax-percpu-macros 0.4.10",
+  "cfg-if",
+  "spin 0.10.0",
+  "x86",
+ ]
+ 
++[[package]]
++name = "ax-percpu"
++version = "0.4.13"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "0a5a8de32cf0a52f3e89206b11632fcb721312c8060f390d74488d1eff89f5fd"
++dependencies = [
++ "ax-percpu-macros 0.4.10 (registry+https://github.com/rust-lang/crates.io-index)",
++ "cfg-if",
++ "x86",
++]
++
++[[package]]
++name = "ax-percpu-macros"
++version = "0.4.10"
++dependencies = [
++ "cfg-if",
++ "proc-macro2",
++ "quote",
++ "syn 2.0.117",
++]
++
+ [[package]]
+ name = "ax-percpu-macros"
+ version = "0.4.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "2973d61c0361007050d8dee6394a0233be5e16cb6d3382b5c2931d01345bb263"
+ dependencies = [
+  "cfg-if",
+  "proc-macro2",
+@@ -1237,12 +1348,28 @@ dependencies = [
+ name = "ax-plat"
+ version = "0.5.7"
+ dependencies = [
+- "ax-crate-interface",
+- "ax-handler-table",
+- "ax-kspin",
+- "ax-memory-addr",
+- "ax-percpu",
+- "ax-plat-macros",
++ "ax-crate-interface 0.5.7",
++ "ax-handler-table 0.3.6",
++ "ax-kspin 0.3.7",
++ "ax-memory-addr 0.6.8",
++ "ax-percpu 0.4.10",
++ "ax-plat-macros 0.3.6",
++ "bitflags 2.11.1",
++ "const-str",
++]
++
++[[package]]
++name = "ax-plat"
++version = "0.5.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "b9fb83c91f39b8bb558cfba9452f1ad00fb59e4267e0c64490eca1aa1eae13ab"
++dependencies = [
++ "ax-crate-interface 0.5.7 (registry+https://github.com/rust-lang/crates.io-index)",
++ "ax-handler-table 0.3.7",
++ "ax-kspin 0.3.12",
++ "ax-memory-addr 0.6.9",
++ "ax-percpu 0.4.13",
++ "ax-plat-macros 0.3.8",
+  "bitflags 2.11.1",
+  "const-str",
+ ]
+@@ -1251,11 +1378,11 @@ dependencies = [
+ name = "ax-plat-aarch64-bsta1000b"
+ version = "0.5.7"
+ dependencies = [
+- "ax-config-macros",
+- "ax-cpu",
+- "ax-kspin",
+- "ax-page-table-entry",
+- "ax-plat",
++ "ax-config-macros 0.4.8",
++ "ax-cpu 0.6.0",
++ "ax-kspin 0.3.7",
++ "ax-page-table-entry 0.8.8",
++ "ax-plat 0.5.7",
+  "ax-plat-aarch64-peripherals",
+  "dw_apb_uart",
+  "log",
+@@ -1269,11 +1396,11 @@ dependencies = [
+  "arm-gic-driver 0.16.5",
+  "ax-arm-pl011",
+  "ax-arm-pl031",
+- "ax-cpu",
++ "ax-cpu 0.6.0",
+  "ax-int-ratio",
+- "ax-kspin",
+- "ax-lazyinit",
+- "ax-plat",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
++ "ax-plat 0.5.7",
+  "log",
+  "spin 0.10.0",
+ ]
+@@ -1282,10 +1409,10 @@ dependencies = [
+ name = "ax-plat-aarch64-phytium-pi"
+ version = "0.5.8"
+ dependencies = [
+- "ax-config-macros",
+- "ax-cpu",
+- "ax-page-table-entry",
+- "ax-plat",
++ "ax-config-macros 0.4.8",
++ "ax-cpu 0.6.0",
++ "ax-page-table-entry 0.8.8",
++ "ax-plat 0.5.7",
+  "ax-plat-aarch64-peripherals",
+  "log",
+ ]
+@@ -1294,10 +1421,10 @@ dependencies = [
+ name = "ax-plat-aarch64-qemu-virt"
+ version = "0.5.7"
+ dependencies = [
+- "ax-config-macros",
+- "ax-cpu",
+- "ax-page-table-entry",
+- "ax-plat",
++ "ax-config-macros 0.4.8",
++ "ax-cpu 0.6.0",
++ "ax-page-table-entry 0.8.8",
++ "ax-plat 0.5.7",
+  "ax-plat-aarch64-peripherals",
+  "log",
+ ]
+@@ -1307,10 +1434,10 @@ name = "ax-plat-aarch64-raspi"
+ version = "0.5.8"
+ dependencies = [
+  "aarch64-cpu 11.2.0",
+- "ax-config-macros",
+- "ax-cpu",
+- "ax-page-table-entry",
+- "ax-plat",
++ "ax-config-macros 0.4.8",
++ "ax-cpu 0.6.0",
++ "ax-page-table-entry 0.8.8",
++ "ax-plat 0.5.7",
+  "ax-plat-aarch64-peripherals",
+  "log",
+ ]
+@@ -1319,12 +1446,12 @@ dependencies = [
+ name = "ax-plat-loongarch64-qemu-virt"
+ version = "0.5.7"
+ dependencies = [
+- "ax-config-macros",
+- "ax-cpu",
+- "ax-kspin",
+- "ax-lazyinit",
+- "ax-page-table-entry",
+- "ax-plat",
++ "ax-config-macros 0.4.8",
++ "ax-cpu 0.6.0",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
++ "ax-page-table-entry 0.8.8",
++ "ax-plat 0.5.7",
+  "chrono",
+  "log",
+  "loongArch64",
+@@ -1335,7 +1462,18 @@ dependencies = [
+ name = "ax-plat-macros"
+ version = "0.3.6"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
++ "proc-macro2",
++ "quote",
++ "syn 2.0.117",
++]
++
++[[package]]
++name = "ax-plat-macros"
++version = "0.3.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "948bfebb6aa65b40bd7b2b92b53765252f2a590e524b9c04927be59de6fbf120"
++dependencies = [
+  "proc-macro2",
+  "quote",
+  "syn 2.0.117",
+@@ -1345,12 +1483,12 @@ dependencies = [
+ name = "ax-plat-riscv64-qemu-virt"
+ version = "0.5.6"
+ dependencies = [
+- "ax-config-macros",
+- "ax-cpu",
+- "ax-kspin",
+- "ax-lazyinit",
+- "ax-plat",
+- "ax-riscv-plic",
++ "ax-config-macros 0.4.8",
++ "ax-cpu 0.6.0",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
++ "ax-plat 0.5.7",
++ "ax-riscv-plic 0.4.4",
+  "log",
+  "riscv 0.16.0",
+  "riscv_goldfish",
+@@ -1362,13 +1500,13 @@ dependencies = [
+ name = "ax-plat-x86-pc"
+ version = "0.5.7"
+ dependencies = [
+- "ax-config-macros",
+- "ax-cpu",
++ "ax-config-macros 0.4.8",
++ "ax-cpu 0.6.0",
+  "ax-int-ratio",
+- "ax-kspin",
+- "ax-lazyinit",
+- "ax-percpu",
+- "ax-plat",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
++ "ax-percpu 0.4.10",
++ "ax-plat 0.5.7",
+  "bitflags 2.11.1",
+  "heapless 0.9.3",
+  "log",
+@@ -1411,13 +1549,22 @@ dependencies = [
+  "tock-registers 0.10.1",
+ ]
+ 
++[[package]]
++name = "ax-riscv-plic"
++version = "0.4.8"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "aa856994e303df5fcb187db1a1f8f61c164f3432f642a131965695efe872f43a"
++dependencies = [
++ "tock-registers 0.10.1",
++]
++
+ [[package]]
+ name = "ax-runtime"
+ version = "0.5.12"
+ dependencies = [
+  "ax-alloc",
+  "ax-config",
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "ax-ctor-bare",
+  "ax-display",
+  "ax-driver",
+@@ -1426,18 +1573,18 @@ dependencies = [
+  "ax-hal",
+  "ax-input",
+  "ax-ipi",
+- "ax-lazyinit",
++ "ax-lazyinit 0.4.7",
+  "ax-log",
+- "ax-memory-addr",
++ "ax-memory-addr 0.6.8",
+  "ax-mm",
+  "ax-net",
+  "ax-net-ng",
+- "ax-percpu",
+- "ax-plat",
++ "ax-percpu 0.4.10",
++ "ax-plat 0.5.7",
+  "ax-task",
+- "axbacktrace",
++ "axbacktrace 0.3.8",
+  "axklib",
+- "axpanic",
++ "axpanic 0.1.0",
+  "cfg-if",
+  "chrono",
+  "indoc",
+@@ -1465,8 +1612,8 @@ dependencies = [
+  "ax-errno",
+  "ax-feat",
+  "ax-io",
+- "ax-kspin",
+- "ax-lazyinit",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
+  "lock_api",
+  "spin 0.10.0",
+ ]
+@@ -1475,7 +1622,7 @@ dependencies = [
+ name = "ax-sync"
+ version = "0.5.12"
+ dependencies = [
+- "ax-kspin",
++ "ax-kspin 0.3.7",
+  "ax-lockdep",
+  "ax-sync",
+  "ax-task",
+@@ -1489,15 +1636,15 @@ version = "0.5.12"
+ dependencies = [
+  "ax-config",
+  "ax-cpumask",
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "ax-errno",
+  "ax-hal",
+- "ax-kernel-guard",
+- "ax-kspin",
+- "ax-lazyinit",
++ "ax-kernel-guard 0.3.9",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
+  "ax-lockdep",
+- "ax-memory-addr",
+- "ax-percpu",
++ "ax-memory-addr 0.6.8",
++ "ax-percpu 0.4.10",
+  "ax-sched",
+  "ax-task",
+  "ax-timer-list",
+@@ -1528,11 +1675,11 @@ version = "0.5.7"
+ dependencies = [
+  "assert_matches",
+  "ax-errno",
+- "ax-lazyinit",
+- "ax-memory-addr",
++ "ax-lazyinit 0.4.7",
++ "ax-memory-addr 0.6.8",
+  "ax-memory-set",
+- "ax-page-table-entry",
+- "ax-page-table-multiarch",
++ "ax-page-table-entry 0.8.8",
++ "ax-page-table-multiarch 0.8.8",
+  "axin",
+  "bit_field",
+  "bitflags 2.11.1",
+@@ -1549,7 +1696,7 @@ name = "axbacktrace"
+ version = "0.3.8"
+ dependencies = [
+  "addr2line",
+- "axpanic",
++ "axpanic 0.1.0",
+  "cfg-if",
+  "gimli",
+  "log",
+@@ -1557,6 +1704,18 @@ dependencies = [
+  "spin 0.10.0",
+ ]
+ 
++[[package]]
++name = "axbacktrace"
++version = "0.4.4"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "f4a89a4dd516cc9ff7a2da2f2cb03a84f0da90f0eb0c596e155ce46beace8b84"
++dependencies = [
++ "axpanic 0.1.1",
++ "cfg-if",
++ "log",
++ "spin 0.12.1",
++]
++
+ [[package]]
+ name = "axbuild"
+ version = "0.4.5"
+@@ -1595,59 +1754,13 @@ dependencies = [
+  "xz2",
+ ]
+ 
+-[[package]]
+-name = "axconfig-gen"
+-version = "0.2.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e8021a26bbd0b7e0760e28ded5dba2082fda8224c7cfd457ab370ff851626452"
+-dependencies = [
+- "clap",
+- "toml_edit 0.22.27",
+-]
+-
+-[[package]]
+-name = "axconfig-macros"
+-version = "0.2.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4b2decc5437a10ddb659f0fbd819b9308362ea1d11455ddb5a1c47ea3973920d"
+-dependencies = [
+- "axconfig-gen",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.117",
+-]
+-
+-[[package]]
+-name = "axcpu"
+-version = "0.3.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cd607e7fce348338de2e853c46888ebd66d37ec9c3db96cc703573c733e4ea9e"
+-dependencies = [
+- "aarch32-cpu",
+- "aarch64-cpu 11.2.0",
+- "cfg-if",
+- "lazyinit",
+- "linkme",
+- "log",
+- "loongArch64",
+- "memory_addr",
+- "page_table_entry",
+- "page_table_multiarch",
+- "percpu 0.4.0",
+- "riscv 0.16.0",
+- "static_assertions",
+- "tock-registers 0.10.1",
+- "x86",
+- "x86_64",
+-]
+-
+ [[package]]
+ name = "axdevice"
+ version = "0.4.7"
+ dependencies = [
+  "arm_vgic",
+  "ax-errno",
+- "ax-memory-addr",
++ "ax-memory-addr 0.6.8",
+  "axaddrspace",
+  "axdevice_base",
+  "axvmconfig",
+@@ -1717,7 +1830,7 @@ name = "axklib"
+ version = "0.5.6"
+ dependencies = [
+  "ax-errno",
+- "ax-memory-addr",
++ "ax-memory-addr 0.6.8",
+  "trait-ffi",
+ ]
+ 
+@@ -1726,20 +1839,10 @@ name = "axpanic"
+ version = "0.1.0"
+ 
+ [[package]]
+-name = "axplat"
+-version = "0.3.1-pre.6"
++name = "axpanic"
++version = "0.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "29d8d929fe41fcb361cf784819041f942aba4bcd2d26b9a26305df84e26b206b"
+-dependencies = [
+- "axplat-macros",
+- "bitflags 2.11.1",
+- "const-str",
+- "crate_interface 0.3.0",
+- "handler_table",
+- "kspin",
+- "memory_addr",
+- "percpu 0.2.3-preview.1",
+-]
++checksum = "2b3be5cbf5ee28a854ab8d7aaaf2ef7f63423f75bbfec0abab2deaa7295fad7e"
+ 
+ [[package]]
+ name = "axplat-dyn"
+@@ -1748,17 +1851,17 @@ dependencies = [
+  "anyhow",
+  "ax-alloc",
+  "ax-arm-pl031",
+- "ax-config-macros",
+- "ax-cpu",
++ "ax-config-macros 0.4.8",
++ "ax-cpu 0.6.0",
+  "ax-driver-base",
+  "ax-driver-block",
+  "ax-driver-net",
+  "ax-driver-virtio",
+  "ax-errno",
+- "ax-kspin",
+- "ax-memory-addr",
+- "ax-percpu",
+- "ax-plat",
++ "ax-kspin 0.3.7",
++ "ax-memory-addr 0.6.8",
++ "ax-percpu 0.4.10",
++ "ax-plat 0.5.7",
+  "axklib",
+  "crab-usb",
+  "dma-api 0.7.2",
+@@ -1787,28 +1890,17 @@ dependencies = [
+  "spin 0.10.0",
+ ]
+ 
+-[[package]]
+-name = "axplat-macros"
+-version = "0.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f90dfaee06a112fe4f810c60af1a86bc080af2172185b491cacc307b84dff748"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 2.0.117",
+-]
+-
+ [[package]]
+ name = "axplat-riscv64-qemu-virt-hv"
+ version = "0.5.5"
+ dependencies = [
+- "ax-config-macros",
+- "ax-cpu",
+- "ax-crate-interface",
+- "ax-kspin",
+- "ax-lazyinit",
+- "ax-plat",
+- "ax-riscv-plic",
++ "ax-config-macros 0.4.8",
++ "ax-cpu 0.6.0",
++ "ax-crate-interface 0.5.7",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
++ "ax-plat 0.5.7",
++ "ax-riscv-plic 0.4.4",
+  "axvisor_api",
+  "log",
+  "riscv 0.14.0",
+@@ -1819,19 +1911,19 @@ dependencies = [
+ 
+ [[package]]
+ name = "axplat-riscv64-visionfive2"
+-version = "0.1.0-pre.2"
++version = "0.1.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "662ba689afa1972ce4addf32f7873c0aa7bc4ca11be17b69977f677805a2d356"
++checksum = "875f244c0eef1cc031d8e0fb97f88698c8fff4e305a07ffc353013f3b77b45e7"
+ dependencies = [
+- "axconfig-macros",
+- "axcpu",
+- "axplat",
+- "kspin",
+- "lazyinit",
++ "ax-config-macros 0.4.11",
++ "ax-cpu 0.6.4",
++ "ax-kspin 0.3.12",
++ "ax-lazyinit 0.4.8",
++ "ax-plat 0.5.8",
++ "ax-riscv-plic 0.4.8",
+  "log",
+  "riscv 0.14.0",
+  "riscv_goldfish",
+- "riscv_plic",
+  "sbi-rt",
+  "uart_16550 0.4.0",
+ ]
+@@ -1840,13 +1932,13 @@ dependencies = [
+ name = "axplat-x86-qemu-q35"
+ version = "0.4.5"
+ dependencies = [
+- "ax-config-macros",
+- "ax-cpu",
++ "ax-config-macros 0.4.8",
++ "ax-cpu 0.6.0",
+  "ax-int-ratio",
+- "ax-kspin",
+- "ax-lazyinit",
+- "ax-percpu",
+- "ax-plat",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
++ "ax-percpu 0.4.10",
++ "ax-plat 0.5.7",
+  "bitflags 2.11.1",
+  "heapless 0.9.3",
+  "log",
+@@ -1863,7 +1955,7 @@ dependencies = [
+ name = "axpoll"
+ version = "0.3.8"
+ dependencies = [
+- "ax-kspin",
++ "ax-kspin 0.3.7",
+  "bitflags 2.11.1",
+  "futures",
+  "linux-raw-sys 0.12.1",
+@@ -1928,8 +2020,8 @@ name = "axvcpu"
+ version = "0.5.5"
+ dependencies = [
+  "ax-errno",
+- "ax-memory-addr",
+- "ax-percpu",
++ "ax-memory-addr 0.6.8",
++ "ax-percpu 0.4.10",
+  "axaddrspace",
+  "axvisor_api",
+ ]
+@@ -1943,16 +2035,16 @@ dependencies = [
+  "arm-gic-driver 0.17.0",
+  "ax-config",
+  "ax-cpumask",
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "ax-errno",
+  "ax-hal",
+- "ax-kernel-guard",
+- "ax-kspin",
+- "ax-lazyinit",
+- "ax-memory-addr",
+- "ax-page-table-entry",
+- "ax-page-table-multiarch",
+- "ax-percpu",
++ "ax-kernel-guard 0.3.9",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
++ "ax-memory-addr 0.6.8",
++ "ax-page-table-entry 0.8.8",
++ "ax-page-table-multiarch 0.8.8",
++ "ax-percpu 0.4.10",
+  "ax-plat-loongarch64-qemu-virt",
+  "ax-std",
+  "ax-timer-list",
+@@ -1994,8 +2086,8 @@ name = "axvisor_api"
+ version = "0.5.7"
+ dependencies = [
+  "ax-cpumask",
+- "ax-crate-interface",
+- "ax-memory-addr",
++ "ax-crate-interface 0.5.7",
++ "ax-memory-addr 0.6.8",
+  "axaddrspace",
+  "axvisor_api_proc",
+ ]
+@@ -2018,10 +2110,10 @@ dependencies = [
+  "arm_vgic",
+  "ax-cpumask",
+  "ax-errno",
+- "ax-memory-addr",
+- "ax-page-table-entry",
+- "ax-page-table-multiarch",
+- "ax-percpu",
++ "ax-memory-addr 0.6.8",
++ "ax-page-table-entry 0.8.8",
++ "ax-page-table-multiarch 0.8.8",
++ "ax-percpu 0.4.10",
+  "axaddrspace",
+  "axdevice",
+  "axdevice_base",
+@@ -2200,18 +2292,6 @@ version = "0.10.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "1e4b40c7323adcfc0a41c4b88143ed58346ff65a288fc144329c5c45e05d70c6"
+ 
+-[[package]]
+-name = "bitbybit"
+-version = "1.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ec187a89ab07e209270175faf9e07ceb2755d984954e58a2296e325ddece2762"
+-dependencies = [
+- "arbitrary-int 1.3.0",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.117",
+-]
+-
+ [[package]]
+ name = "bitfield-struct"
+ version = "0.11.0"
+@@ -2912,17 +2992,6 @@ dependencies = [
+  "syn 2.0.117",
+ ]
+ 
+-[[package]]
+-name = "crate_interface"
+-version = "0.3.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "51e5c7109dea31fc91ab584e99752baa997f76d46e49bab0a17b5e9679248df7"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 2.0.117",
+-]
+-
+ [[package]]
+ name = "crc"
+ version = "3.4.0"
+@@ -3375,14 +3444,14 @@ dependencies = [
+ name = "define-simple-traits"
+ version = "0.3.4"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+ ]
+ 
+ [[package]]
+ name = "define-weak-traits"
+ version = "0.3.4"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+ ]
+ 
+ [[package]]
+@@ -4172,7 +4241,7 @@ name = "fxmac_rs"
+ version = "0.4.8"
+ dependencies = [
+  "aarch64-cpu 10.0.0",
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "log",
+ ]
+ 
+@@ -4312,12 +4381,6 @@ dependencies = [
+  "zerocopy",
+ ]
+ 
+-[[package]]
+-name = "handler_table"
+-version = "0.1.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "702cb690200d6303c1e1992bc648f3f3bf9c1d6a27fcf50551c513d61f339c99"
+-
+ [[package]]
+ name = "hash32"
+ version = "0.3.1"
+@@ -4408,7 +4471,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+ name = "hello-kernel"
+ version = "0.3.1"
+ dependencies = [
+- "ax-plat",
++ "ax-plat 0.5.7",
+  "ax-plat-aarch64-qemu-virt",
+  "ax-plat-loongarch64-qemu-virt",
+  "ax-plat-riscv64-qemu-virt",
+@@ -4768,7 +4831,7 @@ dependencies = [
+ name = "impl-simple-traits"
+ version = "0.3.4"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "define-simple-traits",
+ ]
+ 
+@@ -4776,7 +4839,7 @@ dependencies = [
+ name = "impl-weak-partial"
+ version = "0.3.4"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "define-weak-traits",
+ ]
+ 
+@@ -4784,7 +4847,7 @@ dependencies = [
+ name = "impl-weak-traits"
+ version = "0.3.4"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "define-weak-traits",
+ ]
+ 
+@@ -4876,9 +4939,9 @@ checksum = "d98f6fed1fde3f8c21bc40a1abb88dd75e67924f9cffc3ef95607bad8017f8e2"
+ name = "irq-kernel"
+ version = "0.3.1"
+ dependencies = [
+- "ax-config-macros",
+- "ax-cpu",
+- "ax-plat",
++ "ax-config-macros 0.4.8",
++ "ax-cpu 0.6.0",
++ "ax-plat 0.5.7",
+  "ax-plat-aarch64-qemu-virt",
+  "ax-plat-loongarch64-qemu-virt",
+  "ax-plat-riscv64-qemu-virt",
+@@ -5140,7 +5203,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "d10c55bedf6789bc3748e0d8756ee639df1ae25144fd3525ed311044bd9a739f"
+ dependencies = [
+  "cfg-if",
+- "crate_interface 0.1.4",
++ "crate_interface",
+ ]
+ 
+ [[package]]
+@@ -5179,12 +5242,6 @@ dependencies = [
+  "spin 0.9.8",
+ ]
+ 
+-[[package]]
+-name = "lazyinit"
+-version = "0.2.2"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "17f03abfebdaaf0fad16790237a0348baf84886d3ade460db13bae59e614a180"
+-
+ [[package]]
+ name = "leb128fmt"
+ version = "0.1.0"
+@@ -5276,26 +5333,6 @@ dependencies = [
+  "bitflags 2.11.1",
+ ]
+ 
+-[[package]]
+-name = "linkme"
+-version = "0.3.36"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e83272d46373fb8decca684579ac3e7c8f3d71d4cc3aa693df8759e260ae41cf"
+-dependencies = [
+- "linkme-impl",
+-]
+-
+-[[package]]
+-name = "linkme-impl"
+-version = "0.3.36"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "32d59e20403c7d08fe62b4376edfe5c7fb2ef1e6b1465379686d0f21c8df444b"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 2.0.117",
+-]
+-
+ [[package]]
+ name = "linux-raw-sys"
+ version = "0.4.15"
+@@ -5350,7 +5387,7 @@ name = "loongarch_vcpu"
+ version = "0.5.0"
+ dependencies = [
+  "ax-errno",
+- "ax-percpu",
++ "ax-percpu 0.4.10",
+  "axaddrspace",
+  "axvcpu",
+  "log",
+@@ -5974,32 +6011,6 @@ dependencies = [
+  "thiserror 2.0.18",
+ ]
+ 
+-[[package]]
+-name = "page_table_entry"
+-version = "0.6.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8e9a63b9b86d32f64c3874a90936939281d045ef1751d0aca3d82d5e4e06b2ef"
+-dependencies = [
+- "aarch64-cpu 11.2.0",
+- "bitflags 2.11.1",
+- "memory_addr",
+- "x86_64",
+-]
+-
+-[[package]]
+-name = "page_table_multiarch"
+-version = "0.6.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "42c5b75d5d9bdbee44c827b0dd2766fa3d478a76b9c6735419228089d1b24536"
+-dependencies = [
+- "arrayvec",
+- "log",
+- "memory_addr",
+- "page_table_entry",
+- "riscv 0.16.0",
+- "x86",
+-]
+-
+ [[package]]
+ name = "parking_lot"
+ version = "0.12.5"
+@@ -6081,52 +6092,6 @@ version = "2.3.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
+ 
+-[[package]]
+-name = "percpu"
+-version = "0.2.3-preview.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "8c03ecfaf97c11a791d8b65e34a6353d012a735a5cbfebba34ee6668da16ce38"
+-dependencies = [
+- "cfg-if",
+- "percpu_macros 0.2.3-preview.1",
+- "spin 0.10.0",
+- "x86",
+-]
+-
+-[[package]]
+-name = "percpu"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "53cf38d521e1c0c7d294e2653c4a93edb3b60ebb1bc529e2f19a647be8e36176"
+-dependencies = [
+- "cfg-if",
+- "percpu_macros 0.4.0",
+- "x86",
+-]
+-
+-[[package]]
+-name = "percpu_macros"
+-version = "0.2.3-preview.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6660d83b91174e6d39fae0cdf893889dcdbffda6e99664f8ee8a45fde6a6936c"
+-dependencies = [
+- "cfg-if",
+- "proc-macro2",
+- "quote",
+- "syn 2.0.117",
+-]
+-
+-[[package]]
+-name = "percpu_macros"
+-version = "0.4.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "cb63182b558734ab0fc668b599d89ea97f0f176dabdaae4fdde8ce564644487e"
+-dependencies = [
+- "proc-macro2",
+- "quote",
+- "syn 2.0.117",
+-]
+-
+ [[package]]
+ name = "pest"
+ version = "2.8.6"
+@@ -7361,23 +7326,14 @@ version = "0.1.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "07aac72f95e774476db82916d79f2d303191310393830573c1ab5c821b21660a"
+ 
+-[[package]]
+-name = "riscv_plic"
+-version = "0.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e701d1c6ea06c35a19cb80d213fab87d264798f9bac0aed2730c0e86d297394a"
+-dependencies = [
+- "tock-registers 0.10.1",
+-]
+-
+ [[package]]
+ name = "riscv_vcpu"
+ version = "0.5.6"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "ax-errno",
+- "ax-memory-addr",
+- "ax-page-table-entry",
++ "ax-memory-addr 0.6.8",
++ "ax-page-table-entry 0.8.8",
+  "axaddrspace",
+  "axvcpu",
+  "axvisor_api",
+@@ -7798,7 +7754,7 @@ dependencies = [
+ name = "scope-local"
+ version = "0.3.6"
+ dependencies = [
+- "ax-percpu",
++ "ax-percpu 0.4.10",
+  "ctor 0.6.3",
+  "spin 0.10.0",
+ ]
+@@ -8209,11 +8165,11 @@ dependencies = [
+ name = "smp-kernel"
+ version = "0.3.1"
+ dependencies = [
+- "ax-config-macros",
+- "ax-cpu",
+- "ax-memory-addr",
+- "ax-percpu",
+- "ax-plat",
++ "ax-config-macros 0.4.8",
++ "ax-cpu 0.6.0",
++ "ax-memory-addr 0.6.8",
++ "ax-percpu 0.4.10",
++ "ax-plat 0.5.7",
+  "ax-plat-aarch64-qemu-virt",
+  "ax-plat-loongarch64-qemu-virt",
+  "ax-plat-riscv64-qemu-virt",
+@@ -8533,6 +8489,12 @@ dependencies = [
+  "lock_api",
+ ]
+ 
++[[package]]
++name = "spin"
++version = "0.12.1"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "bd5231412d905519dca6a5deb0327d407be68d6c941feec004533401d3a0a715"
++
+ [[package]]
+ name = "spin_on"
+ version = "0.1.1"
+@@ -8591,20 +8553,20 @@ dependencies = [
+  "ax-input",
+  "ax-io",
+  "ax-ipi",
+- "ax-kernel-guard",
+- "ax-kspin",
+- "ax-lazyinit",
++ "ax-kernel-guard 0.3.9",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
+  "ax-log",
+- "ax-memory-addr",
++ "ax-memory-addr 0.6.8",
+  "ax-memory-set",
+  "ax-mm",
+  "ax-net-ng",
+- "ax-page-table-multiarch",
+- "ax-percpu",
++ "ax-page-table-multiarch 0.8.8",
++ "ax-percpu 0.4.10",
+  "ax-runtime",
+  "ax-sync",
+  "ax-task",
+- "axbacktrace",
++ "axbacktrace 0.3.8",
+  "axfs-ng-vfs",
+  "axplat-dyn",
+  "axpoll",
+@@ -8655,8 +8617,8 @@ dependencies = [
+ name = "starry-process"
+ version = "0.4.5"
+ dependencies = [
+- "ax-kspin",
+- "ax-lazyinit",
++ "ax-kspin 0.3.7",
++ "ax-lazyinit 0.4.7",
+  "ctor 0.4.3",
+  "weak-map",
+ ]
+@@ -8665,9 +8627,9 @@ dependencies = [
+ name = "starry-signal"
+ version = "0.6.0"
+ dependencies = [
+- "ax-cpu",
++ "ax-cpu 0.6.0",
+  "ax-errno",
+- "ax-kspin",
++ "ax-kspin 0.3.7",
+  "bitflags 2.11.1",
+  "cfg-if",
+  "derive_more",
+@@ -8986,7 +8948,7 @@ dependencies = [
+ name = "test-simple"
+ version = "0.3.4"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "define-simple-traits",
+  "impl-simple-traits",
+ ]
+@@ -8995,7 +8957,7 @@ dependencies = [
+ name = "test-weak"
+ version = "0.3.4"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "define-weak-traits",
+  "impl-weak-traits",
+ ]
+@@ -9004,7 +8966,7 @@ dependencies = [
+ name = "test-weak-partial"
+ version = "0.3.4"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "define-weak-traits",
+  "impl-weak-partial",
+ ]
+@@ -10722,10 +10684,10 @@ dependencies = [
+ name = "x86_vcpu"
+ version = "0.5.6"
+ dependencies = [
+- "ax-crate-interface",
++ "ax-crate-interface 0.5.7",
+  "ax-errno",
+- "ax-memory-addr",
+- "ax-page-table-entry",
++ "ax-memory-addr 0.6.8",
++ "ax-page-table-entry 0.8.8",
+  "axaddrspace",
+  "axdevice_base",
+  "axvcpu",
+@@ -10750,7 +10712,7 @@ name = "x86_vlapic"
+ version = "0.4.7"
+ dependencies = [
+  "ax-errno",
+- "ax-memory-addr",
++ "ax-memory-addr 0.6.8",
+  "axaddrspace",
+  "axdevice_base",
+  "axvisor_api",
+diff --git a/os/StarryOS/configs/board/orangepi-5-plus-uboot.toml b/os/StarryOS/configs/board/orangepi-5-plus-uboot.toml
+index a82586a..bea4f8e 100644
+--- a/os/StarryOS/configs/board/orangepi-5-plus-uboot.toml
++++ b/os/StarryOS/configs/board/orangepi-5-plus-uboot.toml
+@@ -4,7 +4,13 @@ serial = "/dev/ttyUSB0"
+ baud_rate = "1500000"
+ dtb_file = "os/StarryOS/configs/board/orangepi-5-plus.dtb"
+ 
+-success_regex = []
++shell_prefix = "root@starry:"
++shell_init_cmd = "echo 'STARRY_ORANGEPI_BOOTED'"
++success_regex = [
++  "(?m)^STARRY_ORANGEPI_BOOTED\\s*$",
++  "(?m)^root@starry:.*#\\s*$",
++]
+ fail_regex = [
+   "panicked at",
+ ]
++timeout = 300
+diff --git a/os/StarryOS/kernel/src/pseudofs/dev/mod.rs b/os/StarryOS/kernel/src/pseudofs/dev/mod.rs
+index 40b52c1..7534a9f 100644
+--- a/os/StarryOS/kernel/src/pseudofs/dev/mod.rs
++++ b/os/StarryOS/kernel/src/pseudofs/dev/mod.rs
+@@ -286,27 +286,30 @@ fn builder(fs: Arc<SimpleFs>) -> DirMaker {
+     //     GPIO3_B5 → UART3_RX  40-pin header Pin 33  → 接对端 TX
+     //
+     // !! UART2 (0xFEB50000) 已被板载 Type-C debug 口占用，不可使用 !!
+-    let tty_s1 = Arc::new(tty_serial::new_tty_s1(115200));
+-    root.add(
+-        "ttyS1",
+-        Device::new(
+-            fs.clone(),
+-            NodeType::CharacterDevice,
+-            DeviceId::new(4, 65),
+-            tty_s1,
+-        ),
+-    );
+-
+-    let tty_s3 = Arc::new(tty_serial::new_tty_s3(115200));
+-    root.add(
+-        "ttyS3",
+-        Device::new(
+-            fs.clone(),
+-            NodeType::CharacterDevice,
+-            DeviceId::new(4, 67),
+-            tty_s3,
+-        ),
+-    );
++    // QEMU virt 平台没有 RK3588 UART1/UART3 MMIO 区域。
++    // tty_serial::new_tty_s1/new_tty_s3 会 iomap 0xFEB40000/0xFEB60000 并初始化 DW8250，
++    // 在 QEMU 下会触发 DataAbort/LoadFault。硬件板测时再打开。
++    // let tty_s1 = Arc::new(tty_serial::new_tty_s1(115200));
++    // root.add(
++    //     "ttyS1",
++    //     Device::new(
++    //         fs.clone(),
++    //         NodeType::CharacterDevice,
++    //         DeviceId::new(4, 65),
++    //         tty_s1,
++    //     ),
++    // );
++
++    // let tty_s3 = Arc::new(tty_serial::new_tty_s3(115200));
++    // root.add(
++    //     "ttyS3",
++    //     Device::new(
++    //         fs.clone(),
++    //         NodeType::CharacterDevice,
++    //         DeviceId::new(4, 67),
++    //         tty_s3,
++    //     ),
++    // );
+ 
+     // This is mounted to a tmpfs in `new_procfs`
+     root.add(

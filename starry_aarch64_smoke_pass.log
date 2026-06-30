@@ -1,0 +1,257 @@
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/arceos/tools/raspi4/chainloader/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/axvisor/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.92s
+     Running `target/debug/tg-xtask starry test qemu --target aarch64-unknown-none-softfloat -c smoke`
+[2026-05-22T11:46:04Z INFO  axbuild::context] Workspace root: /home/abc/projects/aios/tgoskits
+running starry normal qemu tests for package starryos on arch: aarch64 (target: aarch64-unknown-none-softfloat)
+Using build config: /home/abc/projects/aios/tgoskits/test-suit/starryos/normal/qemu-smp1/build-aarch64-unknown-none-softfloat.toml
+[2026-05-22T11:46:04Z INFO  axbuild::arceos::build] Found build config at /home/abc/projects/aios/tgoskits/test-suit/starryos/normal/qemu-smp1/build-aarch64-unknown-none-softfloat.toml
+cargo axplat --version
+cargo-axplat 0.4.10
+ax-config-gen --version
+ax-config-gen 0.4.8
+ax-config-gen /home/abc/projects/aios/tgoskits/os/arceos/configs/defconfig.toml /home/abc/projects/aios/tgoskits/components/axplat_crates/platforms/axplat-aarch64-qemu-virt/axconfig.toml -w 'arch="aarch64"' -w 'platform="aarch64-qemu-virt"' -o /home/abc/projects/aios/tgoskits/target/axbuild/axconfig/starryos/aarch64-unknown-none-softfloat/.axconfig.toml
+[2026-05-22T11:46:05Z INFO  ostool::run::qemu] Using QEMU config file: /home/abc/projects/aios/tgoskits/test-suit/starryos/normal/qemu-smp1/smoke/qemu-aarch64.toml
+Using build config: /home/abc/projects/aios/tgoskits/test-suit/starryos/normal/qemu-smp1/build-aarch64-unknown-none-softfloat.toml
+[2026-05-22T11:46:09Z INFO  axbuild::arceos::build] Found build config at /home/abc/projects/aios/tgoskits/test-suit/starryos/normal/qemu-smp1/build-aarch64-unknown-none-softfloat.toml
+cargo axplat --version
+cargo-axplat 0.4.10
+ax-config-gen --version
+ax-config-gen 0.4.8
+ax-config-gen /home/abc/projects/aios/tgoskits/os/arceos/configs/defconfig.toml /home/abc/projects/aios/tgoskits/components/axplat_crates/platforms/axplat-aarch64-qemu-virt/axconfig.toml -w 'arch="aarch64"' -w 'platform="aarch64-qemu-virt"' -o /home/abc/projects/aios/tgoskits/target/axbuild/axconfig/starryos/aarch64-unknown-none-softfloat/.axconfig.toml
+AX_LOG=warn
+AX_ARCH=aarch64
+AX_TARGET=aarch64-unknown-none-softfloat
+AX_GW=10.0.2.2
+AX_PLATFORM=aarch64-qemu-virt
+AX_CONFIG_PATH=/home/abc/projects/aios/tgoskits/target/axbuild/axconfig/starryos/aarch64-unknown-none-softfloat/.axconfig.toml
+AX_IP=10.0.2.15
+cargo build -p starryos --target aarch64-unknown-none-softfloat -Z unstable-options --target-dir /home/abc/projects/aios/tgoskits/target --features ax-feat/defplat,qemu --config target.aarch64-unknown-none-softfloat.rustflags=["-Clink-arg=-Tlinker.x","-Clink-arg=-no-pie","-Clink-arg=-znostart-stop-gc"] --bin starryos --release --message-format json-render-diagnostics
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/arceos/tools/raspi4/chainloader/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+warning: profiles for the non root package will be ignored, specify profiles at the workspace root:
+package:   /home/abc/projects/aios/tgoskits/os/axvisor/Cargo.toml
+workspace: /home/abc/projects/aios/tgoskits/Cargo.toml
+warning: constant `UART1_PADDR` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:31:7
+   |
+31 | const UART1_PADDR: PhysAddr = pa!(0xfeb40000);
+   |       ^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `UART3_PADDR` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:32:7
+   |
+32 | const UART3_PADDR: PhysAddr = pa!(0xfeb60000);
+   |       ^^^^^^^^^^^
+
+warning: constant `UART1_IRQ` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:40:7
+   |
+40 | const UART1_IRQ: usize = 364;
+   |       ^^^^^^^^^
+
+warning: constant `UART3_IRQ` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:41:7
+   |
+41 | const UART3_IRQ: usize = 366;
+   |       ^^^^^^^^^
+
+warning: constant `RX_BUF_CAP` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:44:7
+   |
+44 | const RX_BUF_CAP: usize = 4096;
+   |       ^^^^^^^^^^
+
+warning: static `UART1_RX_BUF` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:52:8
+   |
+52 | static UART1_RX_BUF: SpinNoIrq<VecDeque<u8>> = SpinNoIrq::new(VecDeque::new());
+   |        ^^^^^^^^^^^^
+
+warning: static `UART3_RX_BUF` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:53:8
+   |
+53 | static UART3_RX_BUF: SpinNoIrq<VecDeque<u8>> = SpinNoIrq::new(VecDeque::new());
+   |        ^^^^^^^^^^^^
+
+warning: static `UART1_POLL` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:54:8
+   |
+54 | static UART1_POLL: PollSet = PollSet::new();
+   |        ^^^^^^^^^^
+
+warning: static `UART3_POLL` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:55:8
+   |
+55 | static UART3_POLL: PollSet = PollSet::new();
+   |        ^^^^^^^^^^
+
+warning: static `UART1_VADDR` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:56:8
+   |
+56 | static UART1_VADDR: AtomicUsize = AtomicUsize::new(0);
+   |        ^^^^^^^^^^^
+
+warning: static `UART3_VADDR` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:57:8
+   |
+57 | static UART3_VADDR: AtomicUsize = AtomicUsize::new(0);
+   |        ^^^^^^^^^^^
+
+warning: function `uart_irq_handler` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:61:4
+   |
+61 | fn uart_irq_handler(vaddr: usize, buf: &SpinNoIrq<VecDeque<u8>>, poll: &PollSet) {
+   |    ^^^^^^^^^^^^^^^^
+
+warning: function `uart1_irq_handler` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:82:4
+   |
+82 | fn uart1_irq_handler(_irq: usize) {
+   |    ^^^^^^^^^^^^^^^^^
+
+warning: function `uart3_irq_handler` is never used
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:86:4
+   |
+86 | fn uart3_irq_handler(_irq: usize) {
+   |    ^^^^^^^^^^^^^^^^^
+
+warning: struct `RawTermios` is never constructed
+  --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:95:8
+   |
+95 | struct RawTermios {
+   |        ^^^^^^^^^^
+
+warning: struct `RawTermios2` is never constructed
+   --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:107:8
+    |
+107 | struct RawTermios2 {
+    |        ^^^^^^^^^^^
+
+warning: associated function `raw` is never used
+   --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:115:8
+    |
+113 | impl RawTermios {
+    | --------------- associated function in this implementation
+114 |     /// Return a raw-mode termios (all processing disabled).
+115 |     fn raw(baud_cflag: u32) -> Self {
+    |        ^^^
+
+warning: associated items `new` and `speed` are never used
+   --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:129:8
+    |
+128 | impl RawTermios2 {
+    | ---------------- associated items in this implementation
+129 |     fn new(base: RawTermios, speed: u32) -> Self {
+    |        ^^^
+...
+137 |     fn speed(&self) -> u32 {
+    |        ^^^^^
+
+warning: struct `WinSize` is never constructed
+   --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:145:8
+    |
+145 | struct WinSize {
+    |        ^^^^^^^
+
+warning: struct `SerialConfig` is never constructed
+   --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:165:8
+    |
+165 | struct SerialConfig {
+    |        ^^^^^^^^^^^^
+
+warning: struct `TtySerial` is never constructed
+   --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:172:12
+    |
+172 | pub struct TtySerial {
+    |            ^^^^^^^^^
+
+warning: associated items `new` and `set_baud` are never used
+   --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:184:8
+    |
+180 | impl TtySerial {
+    | -------------- associated items in this implementation
+...
+184 |     fn new(
+    |        ^^^
+...
+223 |     fn set_baud(&self, baud: u32) {
+    |        ^^^^^^^^
+
+warning: function `new_tty_s1` is never used
+   --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:388:8
+    |
+388 | pub fn new_tty_s1(baud: u32) -> TtySerial {
+    |        ^^^^^^^^^^
+
+warning: function `new_tty_s3` is never used
+   --> os/StarryOS/kernel/src/pseudofs/dev/tty_serial.rs:476:8
+    |
+476 | pub fn new_tty_s3(baud: u32) -> TtySerial {
+    |        ^^^^^^^^^^
+
+warning: `starry-kernel` (lib) generated 24 warnings
+    Finished `release` profile [optimized] target(s) in 0.61s
+warning: the following packages contain code that will be rejected by a future version of Rust: memchr v2.8.0
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 2`
+Converting ELF to BIN format...
+  elf: /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/starryos
+  bin: /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/starryos.bin
+rust-objcopy --strip-all -O binary /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/starryos /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/starryos.bin
+[1/1] starry qemu smoke
+  prepare assets: 322.24µs (pipeline=plain, cache=miss)
+  qemu config: /home/abc/projects/aios/tgoskits/test-suit/starryos/normal/qemu-smp1/smoke/qemu-aarch64.toml (timeout=5s)
+  rootfs: /home/abc/projects/aios/tgoskits/target/rootfs/rootfs-aarch64-alpine.img
+qemu-system-aarch64 -nographic -m 512M -cpu cortex-a53 -device virtio-blk-pci,drive=disk0 -drive id=disk0,if=none,format=raw,file=/home/abc/projects/aios/tgoskits/target/rootfs/rootfs-aarch64-alpine.img -device virtio-net-pci,netdev=net0 -netdev user,id=net0 -smp 1 -snapshot -machine virt -kernel /home/abc/projects/aios/tgoskits/target/aarch64-unknown-none-softfloat/release/starryos.bin
+
+       d8888                            .d88888b.   .d8888b.
+      d88888                           d88P" "Y88b d88P  Y88b
+     d88P888                           888     888 Y88b.
+    d88P 888 888d888  .d8888b  .d88b.  888     888  "Y888b.
+   d88P  888 888P"   d88P"    d8P  Y8b 888     888     "Y88b.
+  d88P   888 888     888      88888888 888     888       "888
+ d8888888888 888     Y88b.    Y8b.     Y88b. .d88P Y88b  d88P
+d88P     888 888      "Y8888P  "Y8888   "Y88888P"   "Y8888P"
+
+arch = aarch64
+platform = aarch64-qemu-virt
+target = aarch64-unknown-none-softfloat
+build_mode = 
+log_level = warn
+backtrace = false
+smp = 1
+
+Boot at 2026-05-22 11:46:21.003182288 UTC
+
+[37m[  0.151692 0 ax_net_ng:170] [33m  No vsock device found![m
+[m[37m[  0.152404 0 ax_display:26] [33m  No display device found![m
+[mWelcome to [96m[1mStarry OS[0m!
+USER=root
+HOSTNAME=starry
+SHLVL=1
+HOME=/root
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+PWD=/
+
+Use [1m[3mapk[0m to install packages.
+
+root@starry:/root # [6npwd && echo 'All tests passed!'
+/root
+All tests passed!
+
+=== SUCCESS PATTERN MATCHED: (?m)^All tests passed!\s*$ ===
+root@starry:/root # [6n  qemu run: 6.43s
+ok: smoke
+starry normal qemu summary:
+passed (1):
+  smoke (6.43s)
+failed (0):
+  <none>
+total: 12.86s
