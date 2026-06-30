@@ -1,0 +1,18 @@
+﻿metric,value,note
+raw_rows,150,Rows in loaded raw/per-image CSV files
+summary_rows,28,Rows in loaded summary CSV files
+data_sources,outputs_mendeley_model_compare;outputs_mendeley_test;outputs_mendeley_yolov8n_multisize,
+mean_inference_ms,93.45506169809553,
+best_inference_ms,48.140211639994654,
+mean_estimated_fps,11.992711661590702,
+best_estimated_fps,20.772654833307897,
+mean_precision50,0.9958292840945903,
+best_precision50,1.0,
+mean_recall50,0.2602380952380952,
+best_recall50,0.4066666666666667,
+mean_f1_50,0.4061364898523362,
+best_f1_50,0.5781990521327014,
+mean_mean_iou_tp,0.9040733075518219,
+best_mean_iou_tp,0.919707050159632,
+raw_latency_p50_ms,52.67141699999911,
+raw_latency_p95_ms,151.78196484997093,

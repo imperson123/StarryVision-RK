@@ -8,14 +8,12 @@
 # Local backups
 *.bak
 
-# Large vision artifacts
-vision_bench/data/
-vision_bench/exports/
-vision_bench/figures_mendeley/
-vision_bench/figures_report_v2/
-vision_bench/monitor_outputs/
-vision_bench/outputs_mendeley_model_compare/
-vision_bench/outputs_mendeley_test/
-vision_bench/outputs_mendeley_yolov8n_multisize/
-vision_bench/prediction_examples_mendeley/
+# Vision benchmark local environments, caches, and source artifacts
+vision_bench/.venv_aios_vision/
+vision_bench/.venv_aios_vision_cpu/
+vision_bench/data/mendeley_raw/
 vision_bench/*.pt
+vision_bench/__pycache__/
+vision_bench/**/__pycache__/
+vision_bench/.streamlit/
+vision_bench/monitor_outputs/

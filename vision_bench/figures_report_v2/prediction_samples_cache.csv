@@ -1,0 +1,17 @@
+image,path,x1,y1,x2,y2,confidence,latency_ms,class,imgsz
+00000001.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000001.png,,,,,,331.6399490004187,none,320
+00000002.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000002.png,,,,,,45.58243700012099,none,320
+00000003.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000003.png,,,,,,58.2966949996262,none,320
+00000004.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000004.png,,,,,,77.45132299987745,none,320
+00000005.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000005.png,1363.3443603515625,611.7861938476562,1522.4351806640625,769.2376098632812,0.5264503359794617,107.73421400062944,sports ball,320
+00000006.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000006.png,1546.9527587890625,585.0159301757812,1742.0670166015625,775.6675415039062,0.3729117512702942,76.02378100000351,sports ball,320
+00000007.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000007.png,1576.58203125,589.3850708007812,1784.240478515625,783.5270385742188,0.6666181683540344,56.8398450004679,sports ball,320
+00000008.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000008.png,,,,,,51.51769699932629,none,320
+00000009.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000009.png,247.4525909423828,751.54248046875,979.0909423828125,1077.123779296875,0.2807803452014923,176.82523700023012,bench,320
+00000010.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000010.png,279.7922058105469,637.6654052734375,863.1334228515625,1068.983642578125,0.31164634227752686,178.7180379997153,chair,320
+00000011.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000011.png,,,,,,75.63178700002027,none,320
+00000012.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000012.png,,,,,,132.70898900009342,none,320
+00000013.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000013.png,,,,,,98.99394900003244,none,320
+00000014.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000014.png,,,,,,59.70933500066167,none,320
+00000015.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000015.png,,,,,,51.59116400045605,none,320
+00000016.png,/home/abc/projects/aios/vision_bench/data/mendeley_raw/00000016.png,,,,,,50.25584600025468,none,320

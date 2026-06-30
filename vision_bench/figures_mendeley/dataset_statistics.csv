@@ -1,0 +1,13 @@
+﻿metric,value,note
+image_count,150,Readable image files
+annotation_box_count,150,Parsed XML or YOLO TXT boxes
+mean_image_width,2416.0,
+mean_image_height,1310.72,
+mean_objects_per_image,1.0,
+max_objects_per_image,1,
+mean_bbox_width_px,184.92668586666667,
+mean_bbox_height_px,181.38000935999997,
+mean_bbox_area_ratio,0.025865764055843333,
+annotation_types,yolo_txt,
+file_count_.png,150,
+file_count_.txt,150,

@@ -1,0 +1,2 @@
+model,imgsz,device,repeat,images,gt_boxes,pred_boxes_tennis,tp50,fp50,fn50,precision50,recall50,f1_50,mean_iou_tp,avg_infer_ms,fps
+yolov8n.pt,320,cpu,1,150,150,25,25,0,125,1.0,0.16666666666666666,0.2857142857142857,0.8828849598199864,75.64329670000916,13.219942065268011
